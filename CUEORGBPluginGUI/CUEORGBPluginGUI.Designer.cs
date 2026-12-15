@@ -30,9 +30,11 @@
         {
             TabPage = new TabControl();
             MainSubPage = new TabPage();
+            updatePluginButton = new Button();
             generateConfigButton = new Button();
             uninstallPluginButton = new Button();
             installPluginButton = new Button();
+            ImagesSubPage = new TabPage();
             SettingsSubPage = new TabPage();
             selectOrgbPath = new Button();
             discoverOrgbPath = new Button();
@@ -60,6 +62,7 @@
             // TabPage
             // 
             TabPage.Controls.Add(MainSubPage);
+            TabPage.Controls.Add(ImagesSubPage);
             TabPage.Controls.Add(SettingsSubPage);
             TabPage.Controls.Add(LogSubPage);
             TabPage.Location = new Point(10, 9);
@@ -71,6 +74,7 @@
             // 
             // MainSubPage
             // 
+            MainSubPage.Controls.Add(updatePluginButton);
             MainSubPage.Controls.Add(generateConfigButton);
             MainSubPage.Controls.Add(uninstallPluginButton);
             MainSubPage.Controls.Add(installPluginButton);
@@ -83,19 +87,29 @@
             MainSubPage.Text = "Main";
             MainSubPage.UseVisualStyleBackColor = true;
             // 
+            // updatePluginButton
+            // 
+            updatePluginButton.Location = new Point(7, 54);
+            updatePluginButton.Margin = new Padding(3, 2, 3, 2);
+            updatePluginButton.Name = "updatePluginButton";
+            updatePluginButton.Size = new Size(178, 46);
+            updatePluginButton.TabIndex = 3;
+            updatePluginButton.Text = "Update Plugin";
+            updatePluginButton.UseVisualStyleBackColor = true;
+            // 
             // generateConfigButton
             // 
-            generateConfigButton.Location = new Point(6, 105);
+            generateConfigButton.Location = new Point(8, 155);
             generateConfigButton.Margin = new Padding(3, 2, 3, 2);
             generateConfigButton.Name = "generateConfigButton";
             generateConfigButton.Size = new Size(178, 46);
             generateConfigButton.TabIndex = 2;
-            generateConfigButton.Text = "(Re)Generate json from ORGB devices";
+            generateConfigButton.Text = "Generate json from ORGB devices";
             generateConfigButton.UseVisualStyleBackColor = true;
             // 
             // uninstallPluginButton
             // 
-            uninstallPluginButton.Location = new Point(5, 54);
+            uninstallPluginButton.Location = new Point(7, 104);
             uninstallPluginButton.Margin = new Padding(3, 2, 3, 2);
             uninstallPluginButton.Name = "uninstallPluginButton";
             uninstallPluginButton.Size = new Size(178, 46);
@@ -113,6 +127,15 @@
             installPluginButton.Text = "(Re)Install Plugin";
             installPluginButton.UseVisualStyleBackColor = true;
             installPluginButton.Click += installPluginButton_Click;
+            // 
+            // ImagesSubPage
+            // 
+            ImagesSubPage.Location = new Point(4, 24);
+            ImagesSubPage.Name = "ImagesSubPage";
+            ImagesSubPage.Size = new Size(949, 531);
+            ImagesSubPage.TabIndex = 3;
+            ImagesSubPage.Text = "Images";
+            ImagesSubPage.UseVisualStyleBackColor = true;
             // 
             // SettingsSubPage
             // 
@@ -141,6 +164,7 @@
             selectOrgbPath.TabIndex = 7;
             selectOrgbPath.Text = "Select Path";
             selectOrgbPath.UseVisualStyleBackColor = true;
+            selectOrgbPath.Click += selectOrgbPath_Click;
             // 
             // discoverOrgbPath
             // 
@@ -178,6 +202,7 @@
             selectIcuePath.TabIndex = 3;
             selectIcuePath.Text = "Select Path";
             selectIcuePath.UseVisualStyleBackColor = true;
+            selectIcuePath.Click += selectIcuePath_Click;
             // 
             // discoverIcuePath
             // 
@@ -326,5 +351,7 @@
         public ToolStripProgressBar mainProgressBar;
         public ToolStripStatusLabel currentActionText;
         public TextBox logTxt;
+        private Button updatePluginButton;
+        private TabPage ImagesSubPage;
     }
 }
