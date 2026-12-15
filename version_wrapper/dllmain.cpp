@@ -329,7 +329,7 @@ static void ShowUpdateDialog(bool localIsNewer, const std::string& localVersion,
 	}
 }
 
-constexpr const char* CURRENT_VERSION = "0.3.0";
+constexpr const char* CURRENT_VERSION = "0.4.1";
 
 DWORD WINAPI UpdateCheckThread(LPVOID)
 {

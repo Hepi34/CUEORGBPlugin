@@ -67,7 +67,9 @@ You might want to start OpenRGB when you start windows as iCUE is also a Startup
 * Name: The name as it is displayed in OpenRGB
 * Thumbnail and Image: The path to your images
 * InheritDefault: false
-* Zones: The name of the zones you want to control, just like they are named in OpenRGB
+* Zones: The name of the zones you want to control, just like they are named in OpenRGB (upper/lower case doesn't matter, but the whole name has to match)
+  * `{"Zone": "Entire Device"}` controls all LEDs of the device as one LED with one color, like selecting "Entire Device" in OpenRGB. Use this for devices with a single physical LED that OpenRGB still splits into several zones (e.g. Gigabyte GPUs), otherwise they flicker. Don't combine it with other zones of the same device.
+  * If none of your zones are found, the plugin falls back to "Entire Device" and writes the zone names OpenRGB reports into `C:\ProgramData\CUEORGBPlugin\CUEORGBPlugin.log`.
 * Views/Image: The path to your device view image. I suggest copying the default one.
 * Views/PolyGenerator: Specify your zone once again. Rect contains coordinates to where the rectangle in the iCUE device view should be placed. See the screenshot below for an explanation.
 * ![Rect](/screenshots/rectangle.png)

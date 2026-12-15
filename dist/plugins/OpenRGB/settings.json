@@ -4,6 +4,7 @@
 		"Port": 6742,
 		"Client": "iCue Plugin"
 	},
+	"FallbackToDefaults": true,
 	"Defaults": {
 		"Motherboard": {
 			"Thumbnail": "images/motherboard/default/thumbnail.png",

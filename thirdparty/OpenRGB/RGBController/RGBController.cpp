@@ -844,6 +844,12 @@ void RGBController::ReadDeviceDescription(unsigned char* data_buf, unsigned int 
     }
 
     /*---------------------------------------------------------*\
+    | CUEORGBPlugin: remember the server's real color count,    |
+    | SetupColors() below resizes the buffer to the zone total  |
+    \*---------------------------------------------------------*/
+    server_color_count = num_colors;
+
+    /*---------------------------------------------------------*\
     | Setup colors                                              |
     \*---------------------------------------------------------*/
     SetupColors();
@@ -1156,6 +1162,15 @@ unsigned char * RGBController::GetColorDescription()
     unsigned int data_size = 0;
 
     unsigned short num_colors = colors.size();
+
+    /*---------------------------------------------------------*\
+    | CUEORGBPlugin: never send more colors than the server     |
+    | has, it silently ignores the whole update otherwise       |
+    \*---------------------------------------------------------*/
+    if(server_color_count > 0 && server_color_count < num_colors)
+    {
+        num_colors = (unsigned short)server_color_count;
+    }
 
     /*---------------------------------------------------------*\
     | Calculate data size                                       |

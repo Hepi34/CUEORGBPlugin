@@ -230,6 +230,9 @@ public:
     std::vector<zone>       zones;          /* Zones                    */
     std::vector<mode>       modes;          /* Modes                    */
     std::vector<RGBColor>   colors;         /* Color buffer             */
+    std::size_t             server_color_count = 0; /* CUEORGBPlugin: colors the server reported (0 = unknown).  */
+                                                    /* SetupColors() may resize 'colors' to the zone total, but  */
+                                                    /* the server drops color updates bigger than its own buffer.*/
     device_type             type;           /* device type              */
     int                     active_mode = 0;/* active mode              */
 

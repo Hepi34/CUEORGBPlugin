@@ -1,5 +1,19 @@
+# Visual Studio state (per user, changes on every open)
 .vs/
+*.user
+*.suo
+*.aps
+*.VC.db
+*.VC.opendb
+ipch/
+
+# Build output
 x64/
 [Bb]in/
 [Oo]bj/
-*.user
+[Dd]ebug/
+[Rr]elease/
+
+# Logs (plugin logs and iCUE log exports from users)
+*.log
+icue-log*/

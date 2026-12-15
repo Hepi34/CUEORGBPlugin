@@ -28,6 +28,8 @@ public:
     void        DeviceUpdateMode();
     void        DeviceSaveMode();
 
+    unsigned int GetDeviceIndex() const { return dev_idx; }
+
 private:
     NetworkClient *     client;
     unsigned int        dev_idx;
